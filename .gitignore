@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Локальное состояние пользователя (база, логи, настройки) — в репозиторий не входят
+config.json
+data/*.db
+data/*.db-*
+data/*.log
+
+# Не относится к проекту
+tools/gpu_probe.ps1

@@ -1,0 +1,8 @@
+# WT Camo — зависимости (Python 3.11+). Ставятся автоматически при первом запуске start.bat.
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+httpx==0.29.0
+
+# Только для пересборки каталога техники (tools\build_catalog.py) — раскомментировать при необходимости:
+# beautifulsoup4
+# lxml

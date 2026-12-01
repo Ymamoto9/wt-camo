@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WT Camo — каталог камуфляжей WT Live</title>
+<link rel="icon" href="/static/wt.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/latest"><img src="/static/wt.svg" alt="">WT Camo</a>
+  <nav class="tabs" id="tabs">
+    <button class="tab" data-view="latest">Последние</button>
+    <button class="tab" data-view="vehicle" id="tabVehicle" hidden>По технике</button>
+    <button class="tab" data-view="favorites">Избранное</button>
+    <button class="tab" data-view="installed">Установленные</button>
+    <button class="tab" data-view="index">Индексация</button>
+  </nav>
+  <div class="spacer"></div>
+  <div class="status-pill" id="statusPill" title="Состояние индексации"><span class="dot"></span><span id="statusText">локальная база</span></div>
+  <button class="icon-btn" id="btnSettings" title="Настройки"><svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.3 7.3 0 0 0-1.63-.94l-.36-2.54A.5.5 0 0 0 13.9 2h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.58.24-1.13.55-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.65 8.48a.5.5 0 0 0 .12.64l2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.14.24.42.34.61.22l2.39-.96c.5.39 1.05.7 1.63.94l.36 2.54c.04.24.25.42.5.42h3.84c.25 0 .46-.18.5-.42l.36-2.54a7.3 7.3 0 0 0 1.63-.94l2.39.96c.19.08.47-.02.61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Z"/></svg></button>
+</header>
+
+<section class="toolbar">
+  <div class="cascade" id="cascade">
+    <label class="cas"><span>1 · Страна</span>
+      <select id="selNation"><option value="">— выберите страну —</option></select></label>
+    <label class="cas"><span>2 · Тип техники</span>
+      <select id="selGroup" disabled><option value="">— сначала страна —</option></select></label>
+    <label class="cas"><span>3 · Класс</span>
+      <select id="selRole" disabled><option value="">— сначала тип —</option></select></label>
+    <label class="cas wide"><span>4 · Техника</span>
+      <select id="selVehicle" disabled><option value="">— сначала класс —</option></select></label>
+    <button class="btn sm" id="btnCasReset" title="Сбросить выбор">✕ Сброс</button>
+    <div class="picker quick" id="picker">
+      <div class="box">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14Z"/></svg>
+        <input id="vehicleInput" placeholder="или быстрый поиск: Т-90М, F-16C…" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="dropdown" id="vehicleDropdown" hidden></div>
+    </div>
+  </div>
+
+  <div class="vehicle-card" id="vehicleCard" hidden></div>
+
+  <div class="filters" id="filters">
+    <div class="chips" id="catChips"></div>
+    <div class="sep"></div>
+    <div class="chips" id="resChips"></div>
+    <div class="sep"></div>
+    <label class="toggle"><input type="checkbox" id="fPbr"> PBR</label>
+    <label class="toggle"><input type="checkbox" id="fUniversal" checked> Скрыть универсальные</label>
+    <div class="sep"></div>
+    <select id="fSort" title="Сортировка">
+      <option value="date">Сначала новые</option>
+      <option value="likes">По лайкам</option>
+      <option value="downloads">По скачиваниям</option>
+      <option value="comments">По комментариям</option>
+      <option value="title">По названию</option>
+    </select>
+    <select id="fPeriod" title="Период">
+      <option value="">За всё время</option>
+      <option value="7">За неделю</option>
+      <option value="30">За месяц</option>
+      <option value="90">За 3 месяца</option>
+      <option value="365">За год</option>
+    </select>
+    <input id="fQ" placeholder="Поиск: название, автор, тег, описание…" style="min-width:260px">
+    <span class="result-count" id="resultCount"></span>
+  </div>
+</section>
+
+<main>
+  <section class="view" id="viewIndex" hidden></section>
+  <section class="view" id="viewGrid">
+    <div class="instbar" id="installedBar" hidden>
+      <span class="hint" id="installedInfo"></span>
+      <button class="btn sm primary" id="btnRestoreHere" title="Скачивает и устанавливает все скины из файла в папку UserSkins">⇊ Установить всё из файла</button>
+      <button class="btn sm" id="btnBackupOpen2" title="Открыть файл в Блокноте">Открыть файл</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden></div>
+    <section class="packs" id="packsSection" hidden>
+      <button class="packs-toggle" id="packsToggle"></button>
+      <div class="grid-simple" id="packsGrid" hidden></div>
+    </section>
+    <div class="more-wrap"><button class="btn" id="btnMore" hidden>Показать ещё</button></div>
+  </section>
+</main>
+
+<div class="modal" id="postModal" hidden><div class="dialog" id="postDialog"></div></div>
+<div class="modal" id="settingsModal" hidden><div class="dialog" style="width:min(640px,100%)">
+  <button class="icon-btn close" data-close="settingsModal">✕</button>
+  <form class="form" id="settingsForm">
+    <h2 style="margin:0">Настройки</h2>
+    <label>Папка UserSkins игры (для «Установить в игру»)
+      <input type="text" id="sSkins" placeholder="C:\Program Files (x86)\Steam\steamapps\common\War Thunder\UserSkins">
+      <span class="hint" id="sSkinsHint"></span>
+    </label>
+    <label>Папка для скачиваемых архивов
+      <input type="text" id="sDownloads" placeholder="По умолчанию: Загрузки\WT camo">
+    </label>
+    <label>Считать камуфляж «универсальным», если он подходит к ≥ N машинам (<b id="sThrV"></b>)
+      <input type="range" id="sThreshold" min="2" max="20" step="1">
+    </label>
+    <label>Интервал между запросами к WT Live, сек (меньше = быстрее, но риск блокировки)
+      <input type="text" id="sInterval">
+    </label>
+    <label class="toggle" style="flex-direction:row;align-items:center"><input type="checkbox" id="sOpenBrowser"> Открывать браузер при запуске</label>
+    <div class="hidden-sec"><h4>Резервная копия скинов</h4>
+      <div class="hint" id="sBackupInfo">Загружаю…</div>
+      <label style="margin-top:6px">Файл списка (по умолчанию: Документы\WT Camo\installed_skins.txt)
+        <input type="text" id="sBackupFile" placeholder="Документы\WT Camo\installed_skins.txt">
+      </label>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0 2px">
+        <button type="button" class="btn sm primary" id="btnBackupRestore" title="Скачивает и устанавливает все скины из файла в папку UserSkins">⇊ Установить всё из файла</button>
+        <button type="button" class="btn sm" id="btnBackupWrite" title="Перезаписать файл из текущего списка установленных">Обновить файл</button>
+        <button type="button" class="btn sm" id="btnBackupImport" title="Папки «… [WT…]» в UserSkins → внести в список (если база терялась)">Найти скины в игре</button>
+        <button type="button" class="btn sm" id="btnBackupOpen" title="Открыть файл в Блокноте">Открыть файл</button>
+      </div>
+      <div id="sBackupProg" hidden>
+        <div class="bbar"><i id="sBackupBarFill"></i></div>
+        <div class="hint" id="sBackupCur"></div>
+        <div class="hint" id="sBackupLog" style="max-height:170px;overflow:auto;white-space:pre-wrap"></div>
+        <div class="row" style="justify-content:flex-end;margin-top:6px"><button type="button" class="btn sm danger" id="btnBackupStop">Остановить</button></div>
+      </div>
+    </div>
+    <div class="hidden-sec"><h4>Скрытое</h4><div id="sHidden" class="hint">Загружаю…</div></div>
+    <div class="row" style="justify-content:flex-end"><button type="submit" class="btn primary">Сохранить</button></div>
+  </form>
+</div></div>
+<div class="lightbox" id="lightbox" hidden>
+  <button class="x" id="lbClose">✕</button><button class="p" id="lbPrev">‹</button><button class="n" id="lbNext">›</button>
+  <img id="lbImg" alt="">
+</div>
+<div class="toasts" id="toasts"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
