@@ -475,7 +475,7 @@ def parse_post(p: dict[str, Any], file_url_override: str | None = None) -> dict[
         "type": p.get("type") or "",
         "created": created,
         "author_id": int(author.get("id") or 0),
-        "author": (author.get("nickname") or "").strip(),
+        "author": str(author.get("nickname") or "").strip(),   # WT Live returns a bare id for deleted accounts
         "avatar": _clean_img(author.get("avatar")) or "",
         "likes": int(p.get("likes") or 0),
         "downloads": int(p.get("downloads") or 0),
