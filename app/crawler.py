@@ -239,6 +239,7 @@ class Crawler:
         max_pages = int(item.get("pages") or self.cfg.get("max_pages_per_vehicle", 80))
         self.db.set_queued(vid, True)
         v = self.db.vehicle(vid)
+        wt_vid = (v or {}).get("wt_id") or vid   # WT Live's vehicle filter is case-sensitive (tools/fix_wt_ids.py)
         self.status["current"] = vid
         self.status["current_name"] = (v or {}).get("name_ru") or (v or {}).get("name") or vid
         pages = 0
@@ -253,7 +254,7 @@ class Crawler:
                     if self.stop_flag:
                         break
                 try:
-                    raw = await self.wtl.feed(vehicle=vid, sort="date", page=p)
+                    raw = await self.wtl.feed(vehicle=wt_vid, sort="date", page=p)
                 except WTLiveError as e:
                     last_err = str(e)
                     self.status["errors"] += 1

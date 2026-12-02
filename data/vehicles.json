@@ -3261,7 +3261,8 @@
   "nation": "France",
   "nation_ru": "Франция",
   "rank": "6",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/f-84f_iaf_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/f-84f_iaf_ico.svg",
+  "wt_id": "f-84f"
  },
  {
   "id": "f_222_2",
@@ -6501,7 +6502,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/bf-109e-3_tl_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/bf-109e-3_tl_ico.svg",
+  "wt_id": "bf-109e-3"
  },
  {
   "id": "il_28_german",
@@ -10269,7 +10271,8 @@
   "nation": "Japan",
   "nation_ru": "Япония",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/firefly_mk1_thailand_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/firefly_mk1_thailand_ico.svg",
+  "wt_id": "firefly_mk1"
  },
  {
   "id": "saab_jas39c_thailand",
@@ -12501,7 +12504,8 @@
   "nation": "USA",
   "nation_ru": "США",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/f2a-1_nvidia_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/f2a-1_nvidia_ico.svg",
+  "wt_id": "f2a-1"
  },
  {
   "id": "f2a-3",
@@ -14589,7 +14593,8 @@
   "nation": "USSR",
   "nation_ru": "СССР",
   "rank": "5",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/mig-15_ns23_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/mig-15_ns23_ico.svg",
+  "wt_id": "mig-15"
  },
  {
   "id": "mig-15",
@@ -16641,7 +16646,8 @@
   "nation": "Britain",
   "nation_ru": "Великобритания",
   "rank": "7",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/uk_challenger_ii_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/uk_challenger_ii_ico.svg",
+  "wt_id": "uk_challenger_II"
  },
  {
   "id": "uk_challenger_2e",
@@ -17565,7 +17571,8 @@
   "nation": "Britain",
   "nation_ru": "Великобритания",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/uk_sherman_ii_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/uk_sherman_ii_ico.svg",
+  "wt_id": "uk_sherman_II"
  },
  {
   "id": "uk_skink_aa",
@@ -17901,7 +17908,8 @@
   "nation": "Britain",
   "nation_ru": "Великобритания",
   "rank": "7",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/uk_challenger_ii_yt_cup_2019_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/uk_challenger_ii_yt_cup_2019_ico.svg",
+  "wt_id": "uk_challenger_II_yt_cup_2019"
  },
  {
   "id": "uk_m109a1",
@@ -18489,7 +18497,8 @@
   "nation": "China",
   "nation_ru": "Китай",
   "rank": "4",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/cn_type_63_i_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/cn_type_63_i_ico.svg",
+  "wt_id": "cn_type_63_I"
  },
  {
   "id": "cn_type_69",
@@ -19005,7 +19014,8 @@
   "nation": "China",
   "nation_ru": "Китай",
   "rank": "5",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/cn_m48a1_patton_iii_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/cn_m48a1_patton_iii_ico.svg",
+  "wt_id": "cn_m48a1_patton_III"
  },
  {
   "id": "cn_m4a1_76w_sherman",
@@ -20169,7 +20179,8 @@
   "nation": "France",
   "nation_ru": "Франция",
   "rank": "4",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/fr_pzkpfw_v_panther_dauphine_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/fr_pzkpfw_v_panther_dauphine_ico.svg",
+  "wt_id": "fr_pzkpfw_V_panther_dauphine"
  },
  {
   "id": "fr_renault_r39",
@@ -20505,7 +20516,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_sturmpanzer_ii_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_sturmpanzer_ii_ico.svg",
+  "wt_id": "germ_sturmpanzer_II"
  },
  {
   "id": "germ_panzerwerfer_42",
@@ -20613,7 +20625,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_sturmpanzer_iv_brummbar_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_sturmpanzer_iv_brummbar_ico.svg",
+  "wt_id": "germ_sturmpanzer_IV_brummbar"
  },
  {
   "id": "germ_leopard_c2_mexas",
@@ -20697,7 +20710,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "4",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_panzerjager_tiger_p_elefant_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_panzerjager_tiger_p_elefant_ico.svg",
+  "wt_id": "germ_panzerjager_tiger_P_elefant"
  },
  {
   "id": "germ_pzkpfw_v_ersatz_m10",
@@ -20709,7 +20723,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "4",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_v_ersatz_m10_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_v_ersatz_m10_ico.svg",
+  "wt_id": "germ_pzkpfw_V_ersatz_m10"
  },
  {
   "id": "germ_panzerjager_tiger_p_ferdinand",
@@ -20721,7 +20736,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "4",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_panzerjager_tiger_p_ferdinand_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_panzerjager_tiger_p_ferdinand_ico.svg",
+  "wt_id": "germ_panzerjager_tiger_P_ferdinand"
  },
  {
   "id": "germ_flakpanzer_v_coelian",
@@ -20733,7 +20749,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "4",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpanzer_v_coelian_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpanzer_v_coelian_ico.svg",
+  "wt_id": "germ_flakpanzer_V_Coelian"
  },
  {
   "id": "germ_flakpanzer_38t_gepard",
@@ -20745,7 +20762,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpanzer_38t_gepard_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpanzer_38t_gepard_ico.svg",
+  "wt_id": "germ_flakpanzer_38t_Gepard"
  },
  {
   "id": "germ_flakpanzer_i_ausf_a",
@@ -20757,7 +20775,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpanzer_i_ausf_a_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpanzer_i_ausf_a_ico.svg",
+  "wt_id": "germ_flakpanzer_I_ausf_A"
  },
  {
   "id": "germ_flarakpz_1",
@@ -20805,7 +20824,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "6",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpz_i_gepard_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpz_i_gepard_ico.svg",
+  "wt_id": "germ_flakpz_I_Gepard"
  },
  {
   "id": "germ_flakpz_1a2_gepard",
@@ -20817,7 +20837,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "6",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpz_1a2_gepard_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpz_1a2_gepard_ico.svg",
+  "wt_id": "germ_flakpz_1a2_Gepard"
  },
  {
   "id": "germ_hummel",
@@ -20901,7 +20922,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_jgdpz_iv_l48_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_jgdpz_iv_l48_ico.svg",
+  "wt_id": "germ_jgdpz_IV_L48"
  },
  {
   "id": "germ_panzerjager_tiger",
@@ -20973,7 +20995,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "4",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpanzer_iv_kugelblitz_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpanzer_iv_kugelblitz_ico.svg",
+  "wt_id": "germ_flakpanzer_IV_Kugelblitz"
  },
  {
   "id": "germ_le_kpz_m41",
@@ -21153,7 +21176,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "6",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_leopard_i_a1_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_leopard_i_a1_ico.svg",
+  "wt_id": "germ_leopard_I_a1"
  },
  {
   "id": "germ_leopard_i",
@@ -21165,7 +21189,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "5",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_leopard_i_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_leopard_i_ico.svg",
+  "wt_id": "germ_leopard_I"
  },
  {
   "id": "germ_sppz2_luchs_a2",
@@ -21261,7 +21286,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_38t_marder_iii_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_38t_marder_iii_ico.svg",
+  "wt_id": "germ_pzkpfw_38t_Marder_III"
  },
  {
   "id": "germ_pzkpfw_38t_marder_iii_ausf_h",
@@ -21273,7 +21299,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_38t_marder_iii_ausf_h_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_38t_marder_iii_ausf_h_ico.svg",
+  "wt_id": "germ_pzkpfw_38t_Marder_III_ausf_H"
  },
  {
   "id": "germ_pzkpfw_maus",
@@ -21285,7 +21312,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "5",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_maus_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_maus_ico.svg",
+  "wt_id": "germ_pzkpfw_Maus"
  },
  {
   "id": "germ_mkpz_m47",
@@ -21321,7 +21349,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_nbfz_vi_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_nbfz_vi_ico.svg",
+  "wt_id": "germ_nbfz_VI"
  },
  {
   "id": "germ_flakpanzer_iv_ostwind",
@@ -21333,7 +21362,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpanzer_iv_ostwind_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpanzer_iv_ostwind_ico.svg",
+  "wt_id": "germ_flakpanzer_IV_Ostwind"
  },
  {
   "id": "germ_flakpanzer_iv_ostwind_2",
@@ -21345,7 +21375,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpanzer_iv_ostwind_2_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpanzer_iv_ostwind_2_ico.svg",
+  "wt_id": "germ_flakpanzer_IV_Ostwind_2"
  },
  {
   "id": "germ_flakpanzer_iv_ostwind_2_net",
@@ -21357,7 +21388,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpanzer_iv_ostwind_2_net_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpanzer_iv_ostwind_2_net_ico.svg",
+  "wt_id": "germ_flakpanzer_IV_Ostwind_2_net"
  },
  {
   "id": "germ_wiesel_2_adwc",
@@ -21405,7 +21437,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "4",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_v_ausf_a_panther_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_v_ausf_a_panther_ico.svg",
+  "wt_id": "germ_pzkpfw_V_ausf_a_panther"
  },
  {
   "id": "germ_pzkpfw_v_ausf_d_panther",
@@ -21417,7 +21450,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_v_ausf_d_panther_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_v_ausf_d_panther_ico.svg",
+  "wt_id": "germ_pzkpfw_V_ausf_d_panther"
  },
  {
   "id": "germ_pzkpfw_v_ausf_f_panther",
@@ -21429,7 +21463,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "4",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_v_ausf_f_panther_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_v_ausf_f_panther_ico.svg",
+  "wt_id": "germ_pzkpfw_V_ausf_f_panther"
  },
  {
   "id": "germ_pzkpfw_v_ausf_g_panther",
@@ -21441,7 +21476,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "4",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_v_ausf_g_panther_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_v_ausf_g_panther_ico.svg",
+  "wt_id": "germ_pzkpfw_V_ausf_g_panther"
  },
  {
   "id": "germ_panther_ii",
@@ -21453,7 +21489,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "4",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_panther_ii_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_panther_ii_ico.svg",
+  "wt_id": "germ_panther_II"
  },
  {
   "id": "germ_panzerjager_1",
@@ -21477,7 +21514,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pz_iv_l70_a_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pz_iv_l70_a_ico.svg",
+  "wt_id": "germ_pz_IV_L70_A"
  },
  {
   "id": "germ_pz_iv_l70",
@@ -21489,7 +21527,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pz_iv_l70_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pz_iv_l70_ico.svg",
+  "wt_id": "germ_pz_IV_L70"
  },
  {
   "id": "germ_leopard_2_pt14",
@@ -21561,7 +21600,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_38t_ausf_a_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_38t_ausf_a_ico.svg",
+  "wt_id": "germ_pzkpfw_38t_ausf_A"
  },
  {
   "id": "germ_pzkpfw_38t_ausf_f",
@@ -21573,7 +21613,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_38t_ausf_f_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_38t_ausf_f_ico.svg",
+  "wt_id": "germ_pzkpfw_38t_ausf_F"
  },
  {
   "id": "germ_pzkpfw_38t_na",
@@ -21597,7 +21638,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_panzerbefelhswagen_iv_ausf_j_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_panzerbefelhswagen_iv_ausf_j_ico.svg",
+  "wt_id": "germ_panzerbefelhswagen_IV_ausf_J"
  },
  {
   "id": "germ_panzerbefelhswagen_vi_p",
@@ -21609,7 +21651,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "4",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_panzerbefelhswagen_vi_p_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_panzerbefelhswagen_vi_p_ico.svg",
+  "wt_id": "germ_panzerbefelhswagen_VI_P"
  },
  {
   "id": "germ_pzkpfw_iii_ausf_b",
@@ -21621,7 +21664,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iii_ausf_b_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iii_ausf_b_ico.svg",
+  "wt_id": "germ_pzkpfw_III_ausf_B"
  },
  {
   "id": "germ_pzkpfw_iii_ausf_e",
@@ -21633,7 +21677,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iii_ausf_e_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iii_ausf_e_ico.svg",
+  "wt_id": "germ_pzkpfw_III_ausf_E"
  },
  {
   "id": "germ_pzkpfw_iii_ausf_f",
@@ -21645,7 +21690,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iii_ausf_f_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iii_ausf_f_ico.svg",
+  "wt_id": "germ_pzkpfw_III_ausf_F"
  },
  {
   "id": "germ_pzkpfw_iii_ausf_j_l42",
@@ -21657,7 +21703,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iii_ausf_j_l42_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iii_ausf_j_l42_ico.svg",
+  "wt_id": "germ_pzkpfw_III_ausf_J_L42"
  },
  {
   "id": "germ_pzkpfw_iii_ausf_j",
@@ -21669,7 +21716,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iii_ausf_j_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iii_ausf_j_ico.svg",
+  "wt_id": "germ_pzkpfw_III_ausf_J"
  },
  {
   "id": "germ_pzkpfw_iii_ausf_j_td",
@@ -21681,7 +21729,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iii_ausf_j_td_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iii_ausf_j_td_ico.svg",
+  "wt_id": "germ_pzkpfw_III_ausf_J_td"
  },
  {
   "id": "germ_pzkpfw_iii_ausf_l",
@@ -21693,7 +21742,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iii_ausf_l_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iii_ausf_l_ico.svg",
+  "wt_id": "germ_pzkpfw_III_ausf_L"
  },
  {
   "id": "germ_pzkpfw_iii_ausf_m",
@@ -21705,7 +21755,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iii_ausf_m_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iii_ausf_m_ico.svg",
+  "wt_id": "germ_pzkpfw_III_ausf_M"
  },
  {
   "id": "germ_pzkpfw_iii_ausf_n",
@@ -21717,7 +21768,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iii_ausf_n_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iii_ausf_n_ico.svg",
+  "wt_id": "germ_pzkpfw_III_ausf_N"
  },
  {
   "id": "germ_pzkpfw_ii_ausf_c",
@@ -21729,7 +21781,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_ii_ausf_c_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_ii_ausf_c_ico.svg",
+  "wt_id": "germ_pzkpfw_II_ausf_C"
  },
  {
   "id": "germ_pzkpfw_ii_ausf_c_dak",
@@ -21753,7 +21806,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_ii_ausf_c_td_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_ii_ausf_c_td_ico.svg",
+  "wt_id": "germ_pzkpfw_II_ausf_C_td"
  },
  {
   "id": "germ_pzkpfw_ii_ausf_f",
@@ -21765,7 +21819,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_ii_ausf_f_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_ii_ausf_f_ico.svg",
+  "wt_id": "germ_pzkpfw_II_ausf_F"
  },
  {
   "id": "germ_pzkpfw_iv_ausf_c",
@@ -21777,7 +21832,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iv_ausf_c_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iv_ausf_c_ico.svg",
+  "wt_id": "germ_pzkpfw_IV_ausf_C"
  },
  {
   "id": "germ_pzkpfw_iv_ausf_e",
@@ -21789,7 +21845,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iv_ausf_e_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iv_ausf_e_ico.svg",
+  "wt_id": "germ_pzkpfw_IV_ausf_E"
  },
  {
   "id": "germ_pzkpfw_iv_ausf_f",
@@ -21801,7 +21858,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iv_ausf_f_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iv_ausf_f_ico.svg",
+  "wt_id": "germ_pzkpfw_IV_ausf_F"
  },
  {
   "id": "germ_pzkpfw_iv_ausf_f2",
@@ -21813,7 +21871,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iv_ausf_f2_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iv_ausf_f2_ico.svg",
+  "wt_id": "germ_pzkpfw_IV_ausf_F2"
  },
  {
   "id": "germ_pzkpfw_iv_ausf_g",
@@ -21825,7 +21884,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iv_ausf_g_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iv_ausf_g_ico.svg",
+  "wt_id": "germ_pzkpfw_IV_ausf_G"
  },
  {
   "id": "germ_pzkpfw_iv_ausf_h",
@@ -21837,7 +21897,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iv_ausf_h_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iv_ausf_h_ico.svg",
+  "wt_id": "germ_pzkpfw_IV_ausf_H"
  },
  {
   "id": "germ_pzkpfw_iv_ausf_j",
@@ -21849,7 +21910,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iv_ausf_j_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_iv_ausf_j_ico.svg",
+  "wt_id": "germ_pzkpfw_IV_ausf_J"
  },
  {
   "id": "germ_pzkpfw_ii_ausf_h",
@@ -21861,7 +21923,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_ii_ausf_h_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_ii_ausf_h_ico.svg",
+  "wt_id": "germ_pzkpfw_II_ausf_H"
  },
  {
   "id": "germ_pzh_2000",
@@ -22101,7 +22164,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_38t_aufklarungspanzer_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_38t_aufklarungspanzer_ico.svg",
+  "wt_id": "germ_pzkpfw_38t_Aufklarungspanzer"
  },
  {
   "id": "germ_sdkfz_6_2_flak36",
@@ -22149,7 +22213,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_stug_iii_ausf_a_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_stug_iii_ausf_a_ico.svg",
+  "wt_id": "germ_stug_III_ausf_A"
  },
  {
   "id": "germ_stug_iii_ausf_f",
@@ -22161,7 +22226,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_stug_iii_ausf_f_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_stug_iii_ausf_f_ico.svg",
+  "wt_id": "germ_stug_III_ausf_F"
  },
  {
   "id": "germ_stug_iii_ausf_g",
@@ -22173,7 +22239,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_stug_iii_ausf_g_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_stug_iii_ausf_g_ico.svg",
+  "wt_id": "germ_stug_III_ausf_G"
  },
  {
   "id": "germ_stuh_iii_ausf_g",
@@ -22185,7 +22252,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_stuh_iii_ausf_g_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_stuh_iii_ausf_g_ico.svg",
+  "wt_id": "germ_stuh_III_ausf_G"
  },
  {
   "id": "germ_pzsflk40_sturer_emil",
@@ -22257,7 +22325,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_vi_ausf_e_tiger_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_vi_ausf_e_tiger_ico.svg",
+  "wt_id": "germ_pzkpfw_VI_ausf_e_tiger"
  },
  {
   "id": "germ_pzkpfw_vi_ausf_h1_tiger",
@@ -22269,7 +22338,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_vi_ausf_h1_tiger_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_vi_ausf_h1_tiger_ico.svg",
+  "wt_id": "germ_pzkpfw_VI_ausf_h1_tiger"
  },
  {
   "id": "germ_pzkpfw_vi_ausf_b_tiger_iih",
@@ -22329,7 +22399,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_vi_ausf_h1_tiger_east_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_vi_ausf_h1_tiger_east_ico.svg",
+  "wt_id": "germ_pzkpfw_VI_ausf_h1_tiger_east"
  },
  {
   "id": "germ_pzkpfw_vi_ausf_h1_tiger_west",
@@ -22341,7 +22412,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_vi_ausf_h1_tiger_west_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_vi_ausf_h1_tiger_west_ico.svg",
+  "wt_id": "germ_pzkpfw_VI_ausf_h1_tiger_west"
  },
  {
   "id": "germ_erprobungstrager_3_achs_turm",
@@ -22401,7 +22473,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_vi_tiger_p_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_vi_tiger_p_ico.svg",
+  "wt_id": "germ_pzkpfw_VI_tiger_P"
  },
  {
   "id": "germ_vt_1_2",
@@ -22461,7 +22534,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpanzer_iv_wirbelwind_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_flakpanzer_iv_wirbelwind_ico.svg",
+  "wt_id": "germ_flakpanzer_IV_Wirbelwind"
  },
  {
   "id": "germ_flakpanzer_zerstorer_45",
@@ -22497,7 +22571,8 @@
   "nation": "Germany",
   "nation_ru": "Германия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_vi_ausf_h1_tiger_animal_version_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/germ_pzkpfw_vi_ausf_h1_tiger_animal_version_ico.svg",
+  "wt_id": "germ_pzkpfw_VI_ausf_h1_tiger_animal_version"
  },
  {
   "id": "germ_kv_1b_finland",
@@ -22773,7 +22848,8 @@
   "nation": "Israel",
   "nation_ru": "Израиль",
   "rank": "4",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/il_m48a1_patton_iii_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/il_m48a1_patton_iii_ico.svg",
+  "wt_id": "il_m48a1_patton_III"
  },
  {
   "id": "il_magach_2",
@@ -24213,7 +24289,8 @@
   "nation": "Italy",
   "nation_ru": "Италия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/it_sherman_vii_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/it_sherman_vii_ico.svg",
+  "wt_id": "it_sherman_VII"
  },
  {
   "id": "it_otobreda_sidam_25",
@@ -24249,7 +24326,8 @@
   "nation": "Italy",
   "nation_ru": "Италия",
   "rank": "4",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/it_pzkpfw_vi_ausf_e_tiger_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/it_pzkpfw_vi_ausf_e_tiger_ico.svg",
+  "wt_id": "it_pzkpfw_VI_ausf_e_tiger"
  },
  {
   "id": "it_toldi_ii_a",
@@ -24261,7 +24339,8 @@
   "nation": "Italy",
   "nation_ru": "Италия",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/it_toldi_ii_a_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/it_toldi_ii_a_ico.svg",
+  "wt_id": "it_toldi_II_a"
  },
  {
   "id": "it_40m_turan_1",
@@ -24501,7 +24580,8 @@
   "nation": "Italy",
   "nation_ru": "Италия",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/it_pzkpfw_iii_ausf_n_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/it_pzkpfw_iii_ausf_n_ico.svg",
+  "wt_id": "it_pzkpfw_III_ausf_N"
  },
  {
   "id": "it_pzkpfw_iv_ausf_g",
@@ -24513,7 +24593,8 @@
   "nation": "Italy",
   "nation_ru": "Италия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/it_pzkpfw_iv_ausf_g_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/it_pzkpfw_iv_ausf_g_ico.svg",
+  "wt_id": "it_pzkpfw_IV_ausf_G"
  },
  {
   "id": "it_pzh_2000",
@@ -24573,7 +24654,8 @@
   "nation": "Italy",
   "nation_ru": "Италия",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/it_stug_iii_ausf_g_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/it_stug_iii_ausf_g_ico.svg",
+  "wt_id": "it_stug_III_ausf_G"
  },
  {
   "id": "it_2s1",
@@ -24897,7 +24979,8 @@
   "nation": "Japan",
   "nation_ru": "Япония",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/jp_type_3_ho_ni_i_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/jp_type_3_ho_ni_i_ico.svg",
+  "wt_id": "jp_type_3_ho_ni_I"
  },
  {
   "id": "jp_type_2_ho_ni_2",
@@ -24921,7 +25004,8 @@
   "nation": "Japan",
   "nation_ru": "Япония",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/jp_type_3_ho_ni_iii_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/jp_type_3_ho_ni_iii_ico.svg",
+  "wt_id": "jp_type_3_ho_ni_III"
  },
  {
   "id": "jp_type_5_ho_ri_production",
@@ -25593,7 +25677,8 @@
   "nation": "Japan",
   "nation_ru": "Япония",
   "rank": "4",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/jp_pzkpfw_vi_ausf_e_tiger_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/jp_pzkpfw_vi_ausf_e_tiger_ico.svg",
+  "wt_id": "jp_pzkpfw_VI_ausf_e_tiger"
  },
  {
   "id": "jp_halftrack_m16",
@@ -25689,7 +25774,8 @@
   "nation": "Japan",
   "nation_ru": "Япония",
   "rank": "5",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/jp_m47_patton_ii_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/jp_m47_patton_ii_ico.svg",
+  "wt_id": "jp_m47_patton_II"
  },
  {
   "id": "jp_m4a3e8_76w_sherman",
@@ -25989,7 +26075,8 @@
   "nation": "Sweden",
   "nation_ru": "Швеция",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/sw_l_62_anti_ii_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/sw_l_62_anti_ii_ico.svg",
+  "wt_id": "sw_l_62_anti_II"
  },
  {
   "id": "sw_lago_1",
@@ -26193,7 +26280,8 @@
   "nation": "Sweden",
   "nation_ru": "Швеция",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/sw_pvkv_ii_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/sw_pvkv_ii_ico.svg",
+  "wt_id": "sw_pvkv_II"
  },
  {
   "id": "sw_pvkv_iii",
@@ -26205,7 +26293,8 @@
   "nation": "Sweden",
   "nation_ru": "Швеция",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/sw_pvkv_iii_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/sw_pvkv_iii_ico.svg",
+  "wt_id": "sw_pvkv_III"
  },
  {
   "id": "sw_pvkv_iv",
@@ -26793,7 +26882,8 @@
   "nation": "Sweden",
   "nation_ru": "Швеция",
   "rank": "3",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/sw_pzkpfw_iv_ausf_j_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/sw_pzkpfw_iv_ausf_j_ico.svg",
+  "wt_id": "sw_pzkpfw_IV_ausf_J"
  },
  {
   "id": "sw_vickers_mk_e_45",
@@ -27777,7 +27867,8 @@
   "nation": "USA",
   "nation_ru": "США",
   "rank": "5",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/us_m47_patton_ii_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/us_m47_patton_ii_ico.svg",
+  "wt_id": "us_m47_patton_II"
  },
  {
   "id": "us_m48a1_patton_iii",
@@ -27789,7 +27880,8 @@
   "nation": "USA",
   "nation_ru": "США",
   "rank": "5",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/us_m48a1_patton_iii_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/us_m48a1_patton_iii_ico.svg",
+  "wt_id": "us_m48a1_patton_III"
  },
  {
   "id": "us_m4a1_1942_sherman",
@@ -29493,7 +29585,8 @@
   "nation": "USSR",
   "nation_ru": "СССР",
   "rank": "2",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/ussr_kv_1_l_11_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/ussr_kv_1_l_11_ico.svg",
+  "wt_id": "ussr_kv_1_L_11"
  },
  {
   "id": "ussr_kv_1_zis_5",
@@ -31053,7 +31146,8 @@
   "nation": "USSR",
   "nation_ru": "СССР",
   "rank": "1",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/ussr_pzkpfw_iii_ausf_j_l42_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/ussr_pzkpfw_iii_ausf_j_l42_ico.svg",
+  "wt_id": "ussr_pzkpfw_III_ausf_J_L42"
  },
  {
   "id": "ussr_pzkpfw_v",
@@ -31065,7 +31159,8 @@
   "nation": "USSR",
   "nation_ru": "СССР",
   "rank": "4",
-  "icon": "https://static.encyclopedia.warthunder.com/icons/ussr_pzkpfw_v_ico.svg"
+  "icon": "https://static.encyclopedia.warthunder.com/icons/ussr_pzkpfw_v_ico.svg",
+  "wt_id": "ussr_pzkpfw_V"
  },
  {
   "id": "ussr_type_62",

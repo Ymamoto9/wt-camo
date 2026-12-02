@@ -81,6 +81,16 @@ def wtl() -> WTLive:
     return state["wtl"]
 
 
+run_db = asyncio.to_thread  # the event loop must never wait on SQLite: while it does, every other
+                             # request (even static files) is frozen.
+
+
+def _crawl_status_snapshot() -> dict[str, Any]:
+    s = crawler().public_status()
+    s["stats"] = db().stats()
+    return s
+
+
 def is_fresh(v: dict[str, Any]) -> bool:
     """A vehicle is fresh when it was crawled recently (a vehicle with zero camos counts too)."""
     crawled = int(v.get("crawled_at") or 0)
@@ -108,7 +118,7 @@ async def favicon() -> FileResponse:
 
 # ---------------------------------------------------------------- vehicles
 @app.get("/api/vehicles")
-async def api_vehicles(q: str = "", group: str = "", nation: str = "", limit: int = 30, with_posts: int = 0):
+def api_vehicles(q: str = "", group: str = "", nation: str = "", limit: int = 30, with_posts: int = 0):
     return {"list": db().search_vehicles(q, group, nation, limit=int(limit), only_with_posts=bool(with_posts))}
 
 
@@ -116,7 +126,7 @@ GROUP_LABELS = {"ground": "Танки", "aviation": "Самолёты", "helicop
 
 
 @app.get("/api/vehicles/facets")
-async def api_vehicle_facets(nation: str = "", group: str = "", role: str = ""):
+def api_vehicle_facets(nation: str = "", group: str = "", role: str = ""):
     f = db().vehicle_facets(nation=nation, group=group, role=role)
     for g in f["groups"]:
         g["label"] = GROUP_LABELS.get(g["k"], g["k"] or "Другое")
@@ -124,12 +134,12 @@ async def api_vehicle_facets(nation: str = "", group: str = "", role: str = ""):
 
 
 @app.get("/api/vehicles/catalog")
-async def api_vehicle_catalog():
+def api_vehicle_catalog():
     return db().catalog_groups()
 
 
 @app.get("/api/vehicles/{vid}")
-async def api_vehicle(vid: str):
+def api_vehicle(vid: str):
     v = db().vehicle(vid)
     if not v:
         raise HTTPException(404, "vehicle not found")
@@ -141,7 +151,7 @@ async def api_vehicle(vid: str):
 
 @app.post("/api/vehicles/{vid}/refresh")
 async def api_vehicle_refresh(vid: str, deep: int = 0, pages: int | None = None):
-    if not db().vehicle(vid):
+    if not await run_db(db().vehicle, vid):
         raise HTTPException(404, "vehicle not found")
     ok = await crawler().crawl_vehicle(vid, deep=bool(deep), pages=pages)
     return {"queued": ok, "status": crawler().public_status()}
@@ -157,7 +167,7 @@ async def api_posts(
 ):
     if page_size > 200:
         page_size = 200
-    rows, total = db().list_posts(
+    rows, total = await run_db(db().list_posts,
         vehicle=vehicle, q=q, category=category, resolution=resolution, pbr=bool(pbr),
         hide_universal=bool(hide_universal), universal_threshold=int(cfg()["universal_threshold"]), sort=sort,
         author_id=author_id, min_likes=min_likes, min_downloads=min_downloads, favorites=bool(favorites),
@@ -167,13 +177,13 @@ async def api_posts(
     rows = [with_cover(r) for r in rows]
     extra: dict[str, Any] = {}
     if vehicle and packs == "exclude":
-        extra["packs_total"] = db().list_posts(
+        extra["packs_total"] = (await run_db(db().list_posts,
             vehicle=vehicle, q=q, category=category, resolution=resolution, pbr=bool(pbr),
             hide_universal=bool(hide_universal), universal_threshold=int(cfg()["universal_threshold"]), sort=sort,
             author_id=author_id, min_likes=min_likes, min_downloads=min_downloads, period_days=period_days,
-            page=0, page_size=1, packs="only")[1]
+            page=0, page_size=1, packs="only"))[1]
     if vehicle:
-        v = db().vehicle(vehicle)
+        v = await run_db(db().vehicle, vehicle)
         if v:
             stale = not is_fresh(v)
             if stale:
@@ -187,13 +197,13 @@ async def api_posts(
 
 @app.get("/api/posts/{lang_group}")
 async def api_post(lang_group: int, refresh: int = 0):
-    p = db().get_post(lang_group)
+    p = await run_db(db().get_post, lang_group)
     if p is None or refresh:
         try:
             raw = await wtl().post(lang_group)
             rec = parse_post(raw)
-            db().upsert_posts([rec], None)
-            p = db().get_post(lang_group) or rec
+            await run_db(db().upsert_posts, [rec], None)
+            p = await run_db(db().get_post, lang_group) or rec
         except WTLiveError as e:
             if p is None:
                 raise HTTPException(502, f"WT Live: {e}") from e
@@ -207,13 +217,13 @@ async def api_post(lang_group: int, refresh: int = 0):
 
 
 @app.post("/api/posts/{lang_group}/hide")
-async def api_hide_post(lang_group: int, value: int):
+def api_hide_post(lang_group: int, value: int):
     db().set_hidden(lang_group, bool(value))
     return {"ok": True, "lang_group": lang_group, "hidden": bool(value)}
 
 
 @app.post("/api/authors/block")
-async def api_block_author(body: dict[str, Any]):
+def api_block_author(body: dict[str, Any]):
     author = str(body.get("author") or "").strip()
     if not author:
         raise HTTPException(400, "author is required")
@@ -223,13 +233,13 @@ async def api_block_author(body: dict[str, Any]):
 
 
 @app.get("/api/hidden")
-async def api_hidden():
+def api_hidden():
     h = db().list_hidden()
     return {"posts": [with_cover(r) for r in h["posts"]], "authors": h["authors"]}
 
 
 @app.post("/api/posts/{lang_group}/favorite")
-async def api_favorite(lang_group: int, value: int):
+def api_favorite(lang_group: int, value: int):
     db().set_favorite(lang_group, bool(value))
     _sync_backup()
     return {"ok": True, "favorite": bool(value)}
@@ -237,7 +247,7 @@ async def api_favorite(lang_group: int, value: int):
 
 @app.get("/api/posts/{lang_group}/download")
 async def api_download(lang_group: int):
-    p = db().get_post(lang_group)
+    p = await run_db(db().get_post, lang_group)
     if not p or not p.get("file_link"):
         raise HTTPException(404, "no file")
     dest = resolve_downloads_dir(cfg()) / f"{lang_group}_{installer.safe_name(p.get('file_name') or 'camo.zip', 80)}"
@@ -252,7 +262,7 @@ async def api_download(lang_group: int):
 @app.post("/api/posts/{lang_group}/download")
 async def api_download_to_dir(lang_group: int):
     """Save the archive into the downloads folder (no browser stream)."""
-    p = db().get_post(lang_group)
+    p = await run_db(db().get_post, lang_group)
     if not p or not p.get("file_link"):
         raise HTTPException(404, "no file")
     dest = resolve_downloads_dir(cfg()) / f"{lang_group}_{installer.safe_name(p.get('file_name') or 'camo.zip', 80)}"
@@ -266,7 +276,7 @@ async def api_download_to_dir(lang_group: int):
 
 @app.post("/api/posts/{lang_group}/install")
 async def api_install(lang_group: int):
-    p = db().get_post(lang_group)
+    p = await run_db(db().get_post, lang_group)
     if not p:
         raise HTTPException(404, "post not found")
     try:
@@ -274,24 +284,24 @@ async def api_install(lang_group: int):
     except Exception as e:  # noqa: BLE001
         raise HTTPException(500, f"Установка не удалась: {e}") from e
     if res.get("ok"):
-        db().set_installed(lang_group, ";".join(res["folders"]))
-        _sync_backup()
+        await run_db(db().set_installed, lang_group, ";".join(res["folders"]))
+        await run_db(_sync_backup)
     return res
 
 
 @app.post("/api/posts/{lang_group}/uninstall")
 async def api_uninstall(lang_group: int):
-    p = db().get_post(lang_group)
+    p = await run_db(db().get_post, lang_group)
     if not p:
         raise HTTPException(404, "post not found")
     n = await asyncio.to_thread(installer.uninstall, p)
-    db().set_installed(lang_group, None)
-    _sync_backup()
+    await run_db(db().set_installed, lang_group, None)
+    await run_db(_sync_backup)
     return {"ok": True, "removed": n}
 
 
 @app.post("/api/install/scan")
-async def api_install_scan():
+def api_install_scan():
     """Forget install records whose folders disappeared from UserSkins."""
     with db().lock:
         rows = db().conn.execute("SELECT lang_group, installed_path FROM posts WHERE installed_path IS NOT NULL").fetchall()
@@ -317,7 +327,9 @@ def _backup_path() -> Path:
 def _sync_backup() -> None:
     """Keep the Documents text file in sync after every install/uninstall/favorite change."""
     try:
-        backup_mod.write_backup(db().conn, _backup_path())
+        db_ = db()
+        with db_.lock:   # now called from worker threads too
+            backup_mod.write_backup(db_.conn, _backup_path())
     except Exception as e:  # noqa: BLE001
         log.warning("backup file not written: %s", e)
 
@@ -330,12 +342,12 @@ def _folders_exist(p: dict[str, Any]) -> bool:
 async def _fetch_post(lg: int) -> dict[str, Any]:
     raw = await wtl().post(lg)
     rec = parse_post(raw)
-    db().upsert_posts([rec], None)
-    return db().get_post(lg) or rec
+    await run_db(db().upsert_posts, [rec], None)
+    return await run_db(db().get_post, lg) or rec
 
 
 @app.get("/api/backup")
-async def api_backup_info():
+def api_backup_info():
     path = _backup_path()
     d = backup_mod.describe(path)
     with db().lock:
@@ -346,13 +358,13 @@ async def api_backup_info():
 
 
 @app.post("/api/backup/write")
-async def api_backup_write():
+def api_backup_write():
     _sync_backup()
-    return await api_backup_info()
+    return api_backup_info()
 
 
 @app.post("/api/backup/open")
-async def api_backup_open(folder: int = 0):
+def api_backup_open(folder: int = 0):
     path = _backup_path()
     if folder:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -378,18 +390,18 @@ async def api_backup_import():
         found += 1
         lg = int(m.group(1))
         try:
-            p = db().get_post(lg)
+            p = await run_db(db().get_post, lg)
             if not p:
                 p = await _fetch_post(lg)
             parts = [x for x in str(p.get("installed_path") or "").split(";") if x.strip()]
             if str(folder) not in parts:
                 parts.append(str(folder))
-                db().set_installed(lg, ";".join(parts))
+                await run_db(db().set_installed, lg, ";".join(parts))
                 recorded += 1
         except Exception as e:  # noqa: BLE001
             log.warning("import %s: %s", folder.name, e)
             failed += 1
-    _sync_backup()
+    await run_db(_sync_backup)
     return {"ok": True, "found": found, "recorded": recorded, "failed": failed}
 
 
@@ -406,7 +418,7 @@ async def _restore_run(installed: list[dict[str, Any]], favorites: list[dict[str
         lg = int(e["lang_group"])
         job.current(e["title"] or str(lg))
         try:
-            p = db().get_post(lg)
+            p = await run_db(db().get_post, lg)
             if p and _folders_exist(p):
                 job.add("skipped", lg, p.get("title") or e["title"], "уже стоит в игре")
                 continue
@@ -417,7 +429,7 @@ async def _restore_run(installed: list[dict[str, Any]], favorites: list[dict[str
                 p = await _fetch_post(lg)
             res = await installer.install_post(p, cfg(), wtl())
             if res.get("ok"):
-                db().set_installed(lg, ";".join(res["folders"]))
+                await run_db(db().set_installed, lg, ";".join(res["folders"]))
                 job.add("installed", lg, p.get("title") or e["title"], f"{res.get('blk', '?')} blk")
             else:
                 job.add("failed", lg, e["title"], str(res.get("message") or res.get("error") or "не удалось"))
@@ -429,16 +441,16 @@ async def _restore_run(installed: list[dict[str, Any]], favorites: list[dict[str
         lg = int(e["lang_group"])
         job.current(e["title"] or str(lg))
         try:
-            if not db().get_post(lg):
+            if not await run_db(db().get_post, lg):
                 await _fetch_post(lg)
-            db().set_favorite(lg, True)
+            await run_db(db().set_favorite, lg, True)
             job.add("favorite", lg, e["title"] or str(lg))
         except Exception as ex:  # noqa: BLE001
             job.add("failed", lg, e["title"], str(ex)[:140])
     st["running"] = False
     st["finished_at"] = int(time.time())
     st["current"] = None
-    _sync_backup()
+    await run_db(_sync_backup)
 
 
 @app.post("/api/backup/restore")
@@ -469,9 +481,7 @@ async def api_backup_restore_stop():
 # ----------------------------------------------------------------- crawling
 @app.get("/api/crawl/status")
 async def api_crawl_status():
-    s = crawler().public_status()
-    s["stats"] = db().stats()
-    return s
+    return await run_db(_crawl_status_snapshot)
 
 
 @app.post("/api/crawl/stop")
@@ -494,7 +504,7 @@ async def api_crawl_latest(pages: int = 8):
 
 
 @app.get("/api/stats")
-async def api_stats():
+def api_stats():
     s = db().stats()
     s["catalog_updated"] = int(db().meta_get("catalog_updated", "0") or 0)
     s["latest_updated"] = int(db().meta_get("latest_updated", "0") or 0)
@@ -508,7 +518,7 @@ async def api_stats():
 
 # ------------------------------------------------------------------ config
 @app.get("/api/config")
-async def api_config():
+def api_config():
     c = cfg()
     return {k: v for k, v in c.items()} | {
         "skins_dir_detected": str(find_steam_wt_skins_dir() or "") or None,
@@ -532,7 +542,7 @@ async def api_config_set(request: Request):
     save_config(c)
     crawler().cfg = c
     wtl().request_interval = float(c["request_interval"])
-    return await api_config()
+    return api_config()
 
 
 # ------------------------------------------------------------------ static

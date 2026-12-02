@@ -93,9 +93,10 @@
 │  └─ config.py
 ├─ static\                веб-интерфейс (vanilla JS, без сборки)
 ├─ tools\build_catalog.py пересборка каталога техники из вики
+├─ tools\fix_wt_ids.py    регистр id для фильтра WT Live (запускать после пересборки каталога)
 ├─ tools\restart.ps1      перезапуск сервера
 └─ data\
-   ├─ vehicles.json       каталог 3269 машин (id, имена RU/EN, нация, класс, ранг, иконка)
+   ├─ vehicles.json       каталог 3269 машин (id, имена RU/EN, нация, класс, ранг, иконка; wt_id — написание для WT Live)
    └─ wtlive.db           база камуфляжей
 ```
 
@@ -105,8 +106,12 @@
   (например `germ_leopard_2a8`) фильтрует ленту по машине; пагинация `page=N` по 25 постов; сортировки
   `date | downloads | likes | comments`. Скачивание: `https://live.warthunder.com/dl/<sha1>/` — обычный ZIP
   с `.blk` и текстурами, без логина.
-* Каталог машин собран из вики (`/collections/game_roles/<role>` + `/ru/` для русских имён), `unit_id` совпадает
-  с фильтром WT Live. Пересобрать: `.venv\Scripts\python.exe tools\build_catalog.py` (нужны bs4 и lxml).
+* Каталог машин собран из вики (`/collections/game_roles/<role>` + `/ru/` для русских имён). Пересобрать:
+  `.venv\Scripts\python.exe tools\build_catalog.py` (нужны bs4 и lxml), затем обязательно `tools\fix_wt_ids.py`:
+  вики отдаёт `unit_id` в нижнем регистре, а фильтр WT Live сравнивает с базой с учётом регистра
+  (`germ_flakpz_i_gepard` → 0 постов, `germ_flakpz_I_Gepard` → есть). Инструмент перебирает варианты регистра
+  для машин без привязок и записывает найденное написание в поле `wt_id` каталога (id и иконки остаются
+  в нижнем регистре — CDN энциклопедии тоже регистрозависим).
 * API неофициальный: если Gaijin его поменяет, править `app/wtlive.py`.
 
 ## Ограничения

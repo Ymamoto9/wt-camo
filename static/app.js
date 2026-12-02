@@ -685,7 +685,10 @@
   $('#btnBackupImport').onclick = async () => { const b = $('#btnBackupImport'); b.disabled = true; try { const r = await api('/api/backup/import-skins', { method: 'POST' }); toast(`В папке игры найдено ${r.found} папок WT Camo, в список внесено ${r.recorded}${r.failed ? `, ошибок ${r.failed}` : ''}`, 'ok'); loadBackupInfo(); if (state.view === 'installed') loadPosts(true); } catch (e) { toast(e.message, 'err'); } finally { b.disabled = false; } };
 
   // ----------------------------------------------------------- status pill
+  let pollBusy = false;
   async function pollStatus() {
+    if (pollBusy) return;   // never stack polls: a slow one must not pile up requests
+    pollBusy = true;
     try {
       const c = await api('/api/crawl/status');
       state.stats = c.stats; state.thr = state.stats.threshold || state.thr;
@@ -693,7 +696,7 @@
       if (c.running) { pill.classList.add('live'); $('#statusText').textContent = `${fmtNum(c.batch_done)}/${fmtNum(c.batch_total)}${c.current_name ? ' · ' + c.current_name : ''}`; }
       else { pill.classList.remove('live'); $('#statusText').textContent = state.stats.posts ? `${fmtNum(state.stats.posts)} камо · ${fmtNum(state.stats.vehicles_with_posts)} машин` : 'база пуста'; }
       if (state.view === 'index' && !$('#viewIndex').hidden) { const b = $('#iState'), s = $('#iSession'); if (b) { b.textContent = c.running ? `работает: ${fmtNum(c.batch_done)} / ${fmtNum(c.batch_total)} машин${c.current_name ? ' · сейчас: ' + c.current_name : ''}` : 'ожидает'; if (s) s.textContent = `${fmtNum(c.pages)} страниц · новых постов ${fmtNum(c.new_posts)} · привязок ${fmtNum(c.new_links)} · ошибок ${c.errors}`; } }
-    } catch (_) { /* server restarting */ }
+    } catch (_) { /* server restarting */ } finally { pollBusy = false; }
   }
   $('#statusPill').addEventListener('click', () => { location.hash = '#/index'; });
   setInterval(() => { if (!document.hidden) pollStatus(); }, 4000);

@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
 CREATE TABLE IF NOT EXISTS vehicles(
   id TEXT PRIMARY KEY, name TEXT, name_ru TEXT, search TEXT, grp TEXT, nation TEXT, nation_ru TEXT,
   rank TEXT, role TEXT, role_ru TEXT, icon TEXT,
-  crawled_at INTEGER DEFAULT 0, pages_done INTEGER DEFAULT 0, queued INTEGER DEFAULT 0);
+  crawled_at INTEGER DEFAULT 0, pages_done INTEGER DEFAULT 0, queued INTEGER DEFAULT 0, wt_id TEXT);
 CREATE TABLE IF NOT EXISTS posts(
   lang_group INTEGER PRIMARY KEY, post_id INTEGER, language TEXT, type TEXT, created INTEGER,
   author_id INTEGER, author TEXT, avatar TEXT,
@@ -36,6 +36,12 @@ CREATE TABLE IF NOT EXISTS post_vehicles(
 CREATE INDEX IF NOT EXISTS idx_post_vehicles_v ON post_vehicles(vehicle_id);
 CREATE INDEX IF NOT EXISTS idx_posts_created ON posts(created);
 CREATE INDEX IF NOT EXISTS idx_posts_cat ON posts(category);
+-- Hot paths (feed COUNT / ORDER BY, status counters, archive-size sum) must be index-only:
+-- a table scan of `posts` walks the whole 370 MB file page by page (minutes on a cold HDD).
+CREATE INDEX IF NOT EXISTS idx_posts_feed ON posts(hidden, created, author);
+CREATE INDEX IF NOT EXISTS idx_posts_fav ON posts(favorite);
+CREATE INDEX IF NOT EXISTS idx_posts_installed ON posts(installed_path);
+CREATE INDEX IF NOT EXISTS idx_posts_size ON posts(file_size);
 CREATE VIRTUAL TABLE IF NOT EXISTS posts_fts USING fts5(
   title, description_text, author, tags, content='posts', content_rowid='lang_group',
   tokenize='unicode61 remove_diacritics 2');
@@ -90,15 +96,21 @@ class DB:
     def __init__(self, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         self.lock = threading.RLock()
+        self._stats_cache: tuple[float, dict[str, Any]] | None = None
         self.conn = sqlite3.connect(str(path), check_same_thread=False, timeout=30)
         self.conn.row_factory = sqlite3.Row
         with self.lock:
             self.conn.execute("PRAGMA journal_mode=WAL")
             self.conn.execute("PRAGMA synchronous=NORMAL")
+            self.conn.execute("PRAGMA cache_size=-65536")   # 64 MB instead of the 2 MB default
             self.conn.executescript(SCHEMA)
             self.conn.commit()
             try:
                 self.conn.execute("ALTER TABLE vehicles ADD COLUMN mark TEXT")
+            except sqlite3.OperationalError:
+                pass
+            try:
+                self.conn.execute("ALTER TABLE vehicles ADD COLUMN wt_id TEXT")
             except sqlite3.OperationalError:
                 pass
             try:
@@ -146,15 +158,16 @@ class DB:
                     (v.get("id") or "").split("_", 1)[-1].replace("_", " "),
                 ]).lower()
                 cur.execute(
-                    """INSERT INTO vehicles(id, name, name_ru, search, grp, nation, nation_ru, rank, role, role_ru, icon, mark)
-                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
+                    """INSERT INTO vehicles(id, name, name_ru, search, grp, nation, nation_ru, rank, role, role_ru, icon, mark, wt_id)
+                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)
                        ON CONFLICT(id) DO UPDATE SET
                          name=excluded.name, name_ru=excluded.name_ru, search=excluded.search, grp=excluded.grp,
                          nation=excluded.nation, nation_ru=excluded.nation_ru, rank=excluded.rank,
-                         role=excluded.role, role_ru=excluded.role_ru, icon=excluded.icon, mark=excluded.mark""",
+                         role=excluded.role, role_ru=excluded.role_ru, icon=excluded.icon, mark=excluded.mark,
+                         wt_id=COALESCE(NULLIF(excluded.wt_id, excluded.id), vehicles.wt_id, excluded.id)""",
                     (v["id"], v.get("name") or v["id"], v.get("name_ru") or "", search, v.get("group") or "",
                      v.get("nation") or "", v.get("nation_ru") or "", v.get("rank") or "", v.get("role") or "",
-                     v.get("role_ru") or "", v.get("icon") or "", mark))
+                     v.get("role_ru") or "", v.get("icon") or "", mark, v.get("wt_id") or v["id"]))
                 n += 1
             self.conn.commit()
         return {"vehicles": n}
@@ -468,7 +481,12 @@ class DB:
             row = self.conn.execute(f"SELECT {POST_COLS} FROM posts p WHERE p.installed_path=?", (path,)).fetchone()
         return row_to_dict(row) if row else None
 
+    STATS_TTL = 3.0   # every open tab polls /api/crawl/status every 4 s; share one computation
+
     def stats(self) -> dict[str, Any]:
+        cached = self._stats_cache
+        if cached and time.monotonic() - cached[0] < self.STATS_TTL:
+            return dict(cached[1])
         with self.lock:
             c = self.conn
             posts = c.execute("SELECT COUNT(*) FROM posts").fetchone()[0]
@@ -481,9 +499,11 @@ class DB:
             latest = c.execute("SELECT MAX(created) FROM posts").fetchone()[0] or 0
             cats = c.execute("SELECT category, COUNT(*) FROM posts GROUP BY category").fetchall()
             totalsize = c.execute("SELECT COALESCE(SUM(file_size),0) FROM posts").fetchone()[0]
-        return {"posts": posts, "linked_posts": linked, "vehicles": vehicles, "vehicles_with_posts": vehicles_with,
-                "vehicles_crawled": crawled, "favorites": favorites, "installed": installed, "latest_post": latest,
-                "categories": {k or "none": n for k, n in cats}, "archives_bytes": totalsize}
+        out = {"posts": posts, "linked_posts": linked, "vehicles": vehicles, "vehicles_with_posts": vehicles_with,
+               "vehicles_crawled": crawled, "favorites": favorites, "installed": installed, "latest_post": latest,
+               "categories": {k or "none": n for k, n in cats}, "archives_bytes": totalsize}
+        self._stats_cache = (time.monotonic(), out)
+        return dict(out)
 
 
 def is_explicit(tags: list[str], vehicle_id: str) -> bool:
